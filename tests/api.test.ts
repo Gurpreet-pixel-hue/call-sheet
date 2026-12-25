@@ -36,6 +36,18 @@ describe("endpoints", () => {
     expect((await PATCH(req(" ".repeat(2000)), ctx("night-bus"))).status).toBe(413);
     expect((await PATCH(req(JSON.stringify({ progress: 1 })), ctx("nope"))).status).toBe(404);
   });
+  it("stops reading an oversized body early, even with no declared length", async () => {
+    let sent = 0;
+    const body = new ReadableStream({
+      pull(controller) {
+        if (sent++ > 500) return controller.close();
+        controller.enqueue(new TextEncoder().encode(" ".repeat(600)));
+      },
+    });
+    const request = new Request("http://localhost/api/releases/night-bus", { method: "PATCH", body, duplex: "half" } as RequestInit);
+    expect((await PATCH(request, ctx("night-bus"))).status).toBe(413);
+    expect(sent).toBeLessThan(10);
+  });
   it("needs the token once one is configured", async () => {
     vi.stubEnv("CALLSHEET_API_TOKEN", "test-only-token");
     const body = JSON.stringify({ progress: 70 });

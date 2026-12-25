@@ -98,6 +98,17 @@ describe("sharing and calendar", () => {
     expect(ics).toContain("SUMMARY:A\\, B\\; C comes out\r\n");
     expect(toIcs(rel({ date: null }))).toBeNull();
   });
+  it("cannot be given extra calendar lines through a title", () => {
+    const ics = toIcs(rel({ title: "A\rATTENDEE:x\r\nB\nC\u0007D" }))!;
+    expect(ics).toContain("SUMMARY:A\\nATTENDEE:x\\nB\\nCD comes out\r\n");
+    expect(ics.split("\r\n").some((line) => line.startsWith("ATTENDEE"))).toBe(false);
+    expect(ics.replace(/\r\n/g, "")).not.toMatch(/[\r\n]/);
+  });
+  it("strips control characters from untrusted text", () => {
+    const r = parseRelease({ ...base, title: "A\r\nB\u0000C", credits: [{ role: "x\ry", name: "z" }] });
+    expect(r?.title).toBe("A B C");
+    expect(r?.credits[0].role).toBe("x y");
+  });
   it("puts a film first for design b and a song first for design c", () => {
     expect(split(sampleReleases("b"), "2026-12-25").next?.type).toBe("film");
     expect(split(sampleReleases("c"), "2026-12-25").next?.type).toBe("song");

@@ -34,7 +34,8 @@ export function embedSrc(value: string): string | null {
 }
 
 const isObject = (v: unknown): v is Record<string, unknown> => !!v && typeof v === "object" && !Array.isArray(v);
-const str = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
+const str = (v: unknown, max: number) =>
+  typeof v === "string" ? v.replace(/[\x00-\x1f\x7f]+/g, " ").trim().slice(0, max) : "";
 const count = (v: unknown, max = Number.MAX_SAFE_INTEGER) =>
   typeof v === "number" && Number.isInteger(v) && v >= 0 && v <= max ? v : null;
 const isDay = (v: unknown): v is string =>

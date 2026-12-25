@@ -1,6 +1,8 @@
 import type { Release } from "./types";
 
-const esc = (s: string) => s.replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
+// every kind of line break becomes a literal \n; other control characters are dropped
+const esc = (s: string) =>
+  s.replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r\n|\r|\n/g, "\\n").replace(/[\x00-\x1f\x7f]/g, "");
 const day = (d: Date) => d.toISOString().slice(0, 10).replace(/-/g, "");
 
 /** An all-day calendar event, or null when there is no date. */
