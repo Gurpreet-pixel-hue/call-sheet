@@ -1,0 +1,9 @@
+node_modules
+.next
+.env*
+.vercel
+next-env.d.ts
+*.tsbuildinfo
+.DS_Store
+blender/out
+blender/__pycache__

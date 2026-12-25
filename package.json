@@ -1,0 +1,30 @@
+{
+  "name": "call-sheet",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "vitest run",
+    "demo-tool": "node scripts/demo-tool.mjs"
+  },
+  "dependencies": {
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  },
+  "description": "A release tracker for a film and music studio.",
+  "engines": {
+    "node": "^22.12.0 || >=24.0.0"
+  },
+  "homepage": "https://call-sheet-one-nu.vercel.app"
+}
